@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semester Time Table</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f4f4; }
+        h1 { color: #1a237e; }
+        table { margin: auto; border-collapse: collapse; background: white; width: 95%; }
+        th, td { border: 1px solid #333; padding: 12px; }
+        th { background: #1a237e; color: white; }
+        tr:nth-child(even) { background: #e8eaf6; }
+        .lunch { background: #ffcc80 !important; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>SAVEETHA ENGINEERING COLLEGE</h1>
+    <h2>Semester Time Table - {{ sem }}</h2>
+    <p><b>Name:</b> {{ name }} | <b>Reg No:</b> {{ reg_no }} | <b>Dept:</b> {{ dept }}</p>
+    <table>
+        <tr>
+            <th>Day / Period</th>
+            {% for p in periods %}
+            <th>{{ p }}</th>
+            {% endfor %}
+        </tr>
+        {% for day, subjects in timetable.items %}
+        <tr>
+            <td><b>{{ day }}</b></td>
+            {% for sub in subjects %}
+            <td {% if sub == 'Lunch' %}class="lunch"{% endif %}>{{ sub }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
